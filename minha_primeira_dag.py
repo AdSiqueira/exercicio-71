@@ -1,4 +1,14 @@
 from airflow.sdk import dag, task
 
 
-NOME_DAG = "exercicio-7.1-ALEXANDRE_DUARTE_SIQUEIRA"
+@dag(dag_id="exercicio-7.1-ALEXANDRE_DUARTE_SIQUEIRA", schedule=None, catchup=False)
+def minha_primeira_dag():
+
+    @task
+    def apresentar(nome):
+        print(f"Olá! Meu nome é {nome}.")
+
+    apresentar("{{ dag_run.conf['nome'] }}")
+
+
+minha_primeira_dag()
